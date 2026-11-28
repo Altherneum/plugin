@@ -1,5 +1,7 @@
 package altherneum.fr.text;
 
+import java.io.IOException;
+
 import org.bukkit.Difficulty;
 import org.bukkit.GameRule;
 import org.bukkit.OfflinePlayer;
@@ -7,8 +9,6 @@ import org.bukkit.World;
 import org.bukkit.entity.Player;
 
 import altherneum.fr.system.gold;
-
-import java.io.IOException;
 
 public class textTranslation {
     public static String System(lang.languages languages) {
@@ -711,9 +711,9 @@ public class textTranslation {
     public static String IslandCreated(lang.languages languages) {
         switch (languages) {
             case fr:
-                return System(languages) + "§2Île crée !\n" + newLine() + "§rDébut de la construction de l'île" + newLine() + "§rMerci de patienter, cela peut prendre quelques secondes...";
+                return System(languages) + "§2Île crée !\n" + newLine() + "§rDébut de la construction de l'île\n" + newLine() + "§rMerci de patienter, cela peut prendre quelques secondes...";
             case en:
-                return System(languages) + "§2Island created !\n" + newLine() + "§rBeginning of the construction of the island" + newLine() + "§rPlease wait, this may take a few seconds...";
+                return System(languages) + "§2Island created !\n" + newLine() + "§rBeginning of the construction of the island\n" + newLine() + "§rPlease wait, this may take a few seconds...";
             default:
                 return "";
         }
