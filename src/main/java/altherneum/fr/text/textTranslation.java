@@ -950,4 +950,361 @@ public class textTranslation {
                 return "";
         }
     }
+
+    public static String claimOnlySurvie(lang.languages lang) {
+        switch (lang) {
+            case fr:
+                return System(lang) + "§4Les claims sont uniquement disponibles sur le serveur Survie";
+            case en:
+                return System(lang) + "§4Claims are only available on the Survival server";
+            default:
+                return "";
+        }
+    }
+
+    public static String claimSpawnDisabled(lang.languages lang) {
+        switch (lang) {
+            case fr:
+                return System(lang) + "§4Il est impossible de claim dans ce monde";
+            case en:
+                return System(lang) + "§4You cannot claim in this world";
+            default:
+                return "";
+        }
+    }
+
+    public static String claimProtectedZone(lang.languages lang) {
+        switch (lang) {
+            case fr:
+                return System(lang) + "§4Impossible de claim dans une zone protégée (spawn, île, mine, RPG)";
+            case en:
+                return System(lang) + "§4You cannot claim in a protected zone (spawn, island, mine, RPG)";
+            default:
+                return "";
+        }
+    }
+
+    public static String claimAlreadyClaimed(lang.languages lang, String owner) {
+        switch (lang) {
+            case fr:
+                return System(lang) + "§4Ce chunk est déjà claim par §6§l" + owner;
+            case en:
+                return System(lang) + "§4This chunk is already claimed by §6§l" + owner;
+            default:
+                return "";
+        }
+    }
+
+    public static String claimReserved(lang.languages lang, String owner) {
+        switch (lang) {
+            case fr:
+                return System(lang) + "§4Ce chunk est réservé, il est adjacent au claim de §6§l" + owner;
+            case en:
+                return System(lang) + "§4This chunk is reserved, it is adjacent to §6§l" + owner + "§4's claim";
+            default:
+                return "";
+        }
+    }
+
+    public static String claimLimitReached(lang.languages lang, int limit) {
+        switch (lang) {
+            case fr:
+                return System(lang) + "§4Vous avez atteint votre limite de §6§l" + limit + " §4claims\n" + newLine() + "§fAugmentez de grade via §6/menu §fpour augmenter cette limite";
+            case en:
+                return System(lang) + "§4You have reached your limit of §6§l" + limit + " §4claims\n" + newLine() + "§fRank up via §6/menu §fto increase this limit";
+            default:
+                return "";
+        }
+    }
+
+    public static String claimNotEnoughGold(lang.languages lang, int price) {
+        switch (lang) {
+            case fr:
+                return System(lang) + "§4Il vous faut §6§l" + gold.FormatInt(price) + " golds §4pour claim ce chunk";
+            case en:
+                return System(lang) + "§4You need §6§l" + gold.FormatInt(price) + " gold §4to claim this chunk";
+            default:
+                return "";
+        }
+    }
+
+    public static String claimCreated(lang.languages lang, String world, int chunkX, int chunkZ, int price) {
+        switch (lang) {
+            case fr:
+                return System(lang) + "§2Chunk claim avec succès§f : §6§l" + world + " " + chunkX + ", " + chunkZ + " §fpour §6§l" + gold.FormatInt(price) + " golds";
+            case en:
+                return System(lang) + "§2Chunk claimed successfully§f: §6§l" + world + " " + chunkX + ", " + chunkZ + " §ffor §6§l" + gold.FormatInt(price) + " gold";
+            default:
+                return "";
+        }
+    }
+
+    public static String claimError(lang.languages lang) {
+        switch (lang) {
+            case fr:
+                return System(lang) + "§4Une erreur est survenue avec le claim";
+            case en:
+                return System(lang) + "§4An error occurred with the claim";
+            default:
+                return "";
+        }
+    }
+
+    public static String claimNoClaimHere(lang.languages lang) {
+        switch (lang) {
+            case fr:
+                return System(lang) + "§4Ce chunk n'est pas claim";
+            case en:
+                return System(lang) + "§4This chunk is not claimed";
+            default:
+                return "";
+        }
+    }
+
+    public static String claimNotOwner(lang.languages lang) {
+        switch (lang) {
+            case fr:
+                return System(lang) + "§4Vous n'êtes pas le propriétaire de ce claim";
+            case en:
+                return System(lang) + "§4You are not the owner of this claim";
+            default:
+                return "";
+        }
+    }
+
+    public static String claimNoPermission(lang.languages lang) {
+        switch (lang) {
+            case fr:
+                return System(lang) + "§4Vous n'avez pas la permission";
+            case en:
+                return System(lang) + "§4You do not have permission";
+            default:
+                return "";
+        }
+    }
+
+    public static String claimDeleted(lang.languages lang, String world, int chunkX, int chunkZ) {
+        switch (lang) {
+            case fr:
+                return System(lang) + "§2Claim supprimé§f : §6§l" + world + " " + chunkX + ", " + chunkZ;
+            case en:
+                return System(lang) + "§2Claim deleted§f: §6§l" + world + " " + chunkX + ", " + chunkZ;
+            default:
+                return "";
+        }
+    }
+
+    public static String claimProtected(lang.languages lang, String owner) {
+        switch (lang) {
+            case fr:
+                if (owner == null || owner.isEmpty()) {
+                    return System(lang) + "§4Cette zone est protégée";
+                }
+                return System(lang) + "§4Cette zone est protégée par §6§l" + owner;
+            case en:
+                if (owner == null || owner.isEmpty()) {
+                    return System(lang) + "§4This area is protected";
+                }
+                return System(lang) + "§4This area is protected by §6§l" + owner;
+            default:
+                return "";
+        }
+    }
+
+    public static String claimFriendAdded(lang.languages lang, String name) {
+        switch (lang) {
+            case fr:
+                return System(lang) + "§2Vous avez ajouté §6§l" + name + " §2à ce claim";
+            case en:
+                return System(lang) + "§2You added §6§l" + name + " §2to this claim";
+            default:
+                return "";
+        }
+    }
+
+    public static String claimFriendRemoved(lang.languages lang, String name) {
+        switch (lang) {
+            case fr:
+                return System(lang) + "§2Vous avez retiré §6§l" + name + " §2de ce claim";
+            case en:
+                return System(lang) + "§2You removed §6§l" + name + " §2from this claim";
+            default:
+                return "";
+        }
+    }
+
+    public static String claimFriendNotFound(lang.languages lang, String name) {
+        switch (lang) {
+            case fr:
+                return System(lang) + "§4Le joueur §6§l" + name + " §4est introuvable";
+            case en:
+                return System(lang) + "§4The player §6§l" + name + " §4cannot be found";
+            default:
+                return "";
+        }
+    }
+
+    public static String claimSelf(lang.languages lang) {
+        switch (lang) {
+            case fr:
+                return System(lang) + "§4Vous ne pouvez pas vous ajouter vous-même";
+            case en:
+                return System(lang) + "§4You cannot add yourself";
+            default:
+                return "";
+        }
+    }
+
+    public static String claimAlreadyFriend(lang.languages lang, String name) {
+        switch (lang) {
+            case fr:
+                return System(lang) + "§4Le joueur §6§l" + name + " §4est déjà ami de ce claim";
+            case en:
+                return System(lang) + "§4The player §6§l" + name + " §4is already a friend of this claim";
+            default:
+                return "";
+        }
+    }
+
+    public static String claimNotFriend(lang.languages lang, String name) {
+        switch (lang) {
+            case fr:
+                return System(lang) + "§4Le joueur §6§l" + name + " §4n'est pas ami de ce claim";
+            case en:
+                return System(lang) + "§4The player §6§l" + name + " §4is not a friend of this claim";
+            default:
+                return "";
+        }
+    }
+
+    public static String claimLevelChanged(lang.languages lang, String action, String level) {
+        switch (lang) {
+            case fr:
+                return System(lang) + "§2Permission §6§l" + action + " §2modifiée : §6§l" + level;
+            case en:
+                return System(lang) + "§2Permission §6§l" + action + " §2changed: §6§l" + level;
+            default:
+                return "";
+        }
+    }
+
+    public static String claimListHeader(lang.languages lang, int count, int limit) {
+        switch (lang) {
+            case fr:
+                return System(lang) + "§fVos claims §7(" + count + "/" + (limit < 0 ? "∞" : limit) + ")§f :";
+            case en:
+                return System(lang) + "§fYour claims §7(" + count + "/" + (limit < 0 ? "∞" : limit) + ")§f:";
+            default:
+                return "";
+        }
+    }
+
+    public static String claimListItem(lang.languages lang, String world, int chunkX, int chunkZ) {
+        switch (lang) {
+            case fr:
+            case en:
+                return "§6* §f" + world + " §7(" + chunkX + ", " + chunkZ + ")";
+            default:
+                return "";
+        }
+    }
+
+    public static String claimListEmpty(lang.languages lang) {
+        switch (lang) {
+            case fr:
+                return System(lang) + "§4Vous n'avez aucun claim";
+            case en:
+                return System(lang) + "§4You have no claims";
+            default:
+                return "";
+        }
+    }
+
+    public static String claimDeleteConfirmPrompt(lang.languages lang) {
+        switch (lang) {
+            case fr:
+                return System(lang) + "§4Ce claim sera supprimé sans remboursement. §fConfirmez avec §6/claim delete confirm";
+            case en:
+                return System(lang) + "§4This claim will be deleted without refund. §fConfirm with §6/claim delete confirm";
+            default:
+                return "";
+        }
+    }
+
+    public static String claimReloaded(lang.languages lang) {
+        switch (lang) {
+            case fr:
+                return System(lang) + "§2Claims et configuration rechargés";
+            case en:
+                return System(lang) + "§2Claims and configuration reloaded";
+            default:
+                return "";
+        }
+    }
+
+    public static String claimHelp(lang.languages lang) {
+        switch (lang) {
+            case fr:
+                return System(lang) + "§fCommandes claim :\n"
+                        + "§6/claim §7- claim le chunk actuel\n"
+                        + "§6/claim menu §7- ouvre le menu\n"
+                        + "§6/claim info §7- infos du chunk\n"
+                        + "§6/claim list §7- liste vos claims\n"
+                        + "§6/claim add <pseudo> §7- ajoute un ami\n"
+                        + "§6/claim remove <pseudo> §7- retire un ami\n"
+                        + "§6/claim delete [confirm] §7- supprime le claim\n"
+                        + "§6/claim reload §7- recharge (admin)";
+            case en:
+                return System(lang) + "§fClaim commands:\n"
+                        + "§6/claim §7- claim the current chunk\n"
+                        + "§6/claim menu §7- open the menu\n"
+                        + "§6/claim info §7- chunk info\n"
+                        + "§6/claim list §7- list your claims\n"
+                        + "§6/claim add <name> §7- add a friend\n"
+                        + "§6/claim remove <name> §7- remove a friend\n"
+                        + "§6/claim delete [confirm] §7- delete the claim\n"
+                        + "§6/claim reload §7- reload (admin)";
+            default:
+                return "";
+        }
+    }
+
+    public static String claimInfoChat(lang.languages lang, String owner, String world, int chunkX, int chunkZ,
+            String friends) {
+        switch (lang) {
+            case fr:
+                return System(lang) + "§fClaim de §6§l" + owner + "§f : §6§l" + world + " " + chunkX + ", " + chunkZ
+                        + "\n§fAmis§7 : §f" + (friends.isEmpty() ? "aucun" : friends);
+            case en:
+                return System(lang) + "§fClaim of §6§l" + owner + "§f: §6§l" + world + " " + chunkX + ", " + chunkZ
+                        + "\n§fFriends§7: §f" + (friends.isEmpty() ? "none" : friends);
+            default:
+                return "";
+        }
+    }
+
+    public static String claimInfoUnclaimedChat(lang.languages lang, String world, int chunkX, int chunkZ,
+            int price) {
+        switch (lang) {
+            case fr:
+                return System(lang) + "§fChunk libre§7 : §6§l" + world + " " + chunkX + ", " + chunkZ
+                        + "\n§fPrix§7 : §6§l" + gold.FormatInt(price) + " golds";
+            case en:
+                return System(lang) + "§fFree chunk§7: §6§l" + world + " " + chunkX + ", " + chunkZ
+                        + "\n§fPrice§7: §6§l" + gold.FormatInt(price) + " gold";
+            default:
+                return "";
+        }
+    }
+
+    public static String claimReservedInfoChat(lang.languages lang, String owner) {
+        switch (lang) {
+            case fr:
+                return System(lang) + "§4Ce chunk est réservé, il est adjacent au claim de §6§l" + owner;
+            case en:
+                return System(lang) + "§4This chunk is reserved, it is adjacent to §6§l" + owner + "§4's claim";
+            default:
+                return "";
+        }
+    }
 }

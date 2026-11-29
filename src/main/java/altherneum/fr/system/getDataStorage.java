@@ -163,4 +163,20 @@ public class getDataStorage {
     public static File islandAutoSell(int island) {
         return new File(islandFolder(island), "islandAutoSell.yml");
     }
+
+    public static File claimsFolder() {
+        File claimsFolder = new File(dataFolder(), "claims");
+        if (!claimsFolder.exists()) {
+            claimsFolder.mkdirs();
+        }
+        return claimsFolder;
+    }
+
+    public static File claimsConfigFile() {
+        return new File(claimsFolder(), "config.yml");
+    }
+
+    public static File claimFile(String world, int chunkX, int chunkZ) {
+        return new File(claimsFolder(), chunkX + "." + chunkZ + "." + world + ".yml");
+    }
 }

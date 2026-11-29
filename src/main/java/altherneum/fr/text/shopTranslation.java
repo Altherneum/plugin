@@ -2,6 +2,7 @@ package altherneum.fr.text;
 
 import java.util.ArrayList;
 
+import altherneum.fr.claim.claimManager;
 import altherneum.fr.menu.api.persistentData.customKey;
 import altherneum.fr.menu.shop.grades.gradesPrices;
 import altherneum.fr.system.gold;
@@ -867,12 +868,18 @@ public class shopTranslation {
             case fr:
                 Lore.add("§fDébloquez le grade : §6Aventurier");
                 Lore.add("§4§lPrix §f: §4§l" + gradesPrices.prices(customKey.aventurier));
+                Lore.add("§fSkyBlock :");
                 Lore.add("§f- Accéder au §4nether");
+                Lore.add("§fSurvie :");
+                Lore.add("§f- Limite de claims : §6" + claimManager.getLimitForGrade("Aventurier"));
                 return Lore;
             case en:
                 Lore.add("§fUnlock rank: §6Adventurer");
                 Lore.add("§4§lPrice §f: §4§l" + gradesPrices.prices(customKey.aventurier));
+                Lore.add("§fSkyBlock:");
                 Lore.add("§f- Access the §4nether");
+                Lore.add("§fSurvival:");
+                Lore.add("§f- Claim limit: §6" + claimManager.getLimitForGrade("Aventurier"));
                 return Lore;
             default:
                 Lore.add("");
@@ -897,12 +904,18 @@ public class shopTranslation {
             case fr:
                 Lore.add("§fDébloquez le grade : §6Soldat");
                 Lore.add("§4§lPrix §f: §4§l" + gradesPrices.prices(customKey.soldat));
+                Lore.add("§fSkyBlock :");
                 Lore.add("§f- Accéder à l'§5end");
+                Lore.add("§fSurvie :");
+                Lore.add("§f- Limite de claims : §6" + claimManager.getLimitForGrade("Soldat"));
                 return Lore;
             case en:
                 Lore.add("§fUnlock rank: §6Soldier");
                 Lore.add("§4§lPrice §f: §4§l" + gradesPrices.prices(customKey.soldat));
+                Lore.add("§fSkyBlock:");
                 Lore.add("§f- Access the §5end");
+                Lore.add("§fSurvival:");
+                Lore.add("§f- Claim limit: §6" + claimManager.getLimitForGrade("Soldat"));
                 return Lore;
             default:
                 Lore.add("");
@@ -924,10 +937,14 @@ public class shopTranslation {
         ArrayList<String> Lore = new ArrayList<>();
         switch (languages) {
             case fr:
-                Lore.add("§6Débloquez de nouveaux grades §fet bonus");
+                Lore.add("§6Débloquez de nouveaux grades");
+                Lore.add("§fSkyBlock : accès nether / end");
+                Lore.add("§fSurvie : limite de claims augmentée");
                 return Lore;
             case en:
-                Lore.add("§6Unlock new ranks §fand bonuses");
+                Lore.add("§6Unlock new ranks");
+                Lore.add("§fSkyBlock: nether / end access");
+                Lore.add("§fSurvival: increased claim limit");
                 return Lore;
             default:
                 Lore.add("");

@@ -31,7 +31,8 @@ public class shopMenu {
         inventoryBuilder.getInventory().setItem(11, shopItems.Plantes(lang));
         inventoryBuilder.getInventory().setItem(15, shopItems.Minerais(lang));
         inventoryBuilder.getInventory().setItem(13, shopItems.Blocks(lang));
-        if (ServerBootFile.serverTypeActual.equals(serverType.SkyBlock)) {
+        if (ServerBootFile.serverTypeActual.equals(serverType.SkyBlock)
+                || ServerBootFile.serverTypeActual.equals(serverType.Survie)) {
             inventoryBuilder.getInventory().setItem(17, gradesItems.grade(lang));
         }
         inventoryBuilder.getInventory().setItem(18, shopItems.Speciaux(lang));

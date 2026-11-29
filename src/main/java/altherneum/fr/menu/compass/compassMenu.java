@@ -27,9 +27,16 @@ public class compassMenu {
             customInventory inventoryBuilder = new customInventory(customInventory.CustomInventoryType.MENU, 9,
                     textTranslation.Menu(lang) + textTranslation.MenuGoldFormat(lang, player));
             inventoryBuilder.getInventory().setItem(0, compassItems.ItemStackTeleporation(lang));
+
+            if (ServerBootFile.getServerType().equals(ServerBootFile.serverType.Survie)) {
+                inventoryBuilder.getInventory().setItem(4, compassItems.ItemStackClaim(lang));
+                inventoryBuilder.getInventory().setItem(5, gradesItems.grade(lang));
+            }
+
             if (ServerBootFile.getServerType().equals(ServerBootFile.serverType.Anarchie)) {
                 inventoryBuilder.getInventory().setItem(4, anarchieLife.GetlifeItemStack(lang, player));
             }
+
             inventoryBuilder.getInventory().setItem(6, compassItems.ItemStackShop(lang));
             inventoryBuilder.getInventory().setItem(7, shopItems.Custom(lang));
             inventoryBuilder.getInventory().setItem(8, compassItems.ItemStackSettings(lang));

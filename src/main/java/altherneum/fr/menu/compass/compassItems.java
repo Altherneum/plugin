@@ -78,6 +78,17 @@ public class compassItems {
         return is;
     }
 
+    public static ItemStack ItemStackClaim(lang.languages lang) {
+        ItemStack is = new ItemStack(Material.SHIELD);
+        ItemMeta meta = is.getItemMeta();
+        meta.setDisplayName(itemsTranslation.claimMainMenuTitle(lang));
+        meta.setLore(itemsTranslation.claimMainMenuLore(lang));
+        is.setItemMeta(meta);
+        persistentData.setPersistentDataItemStack(is, persistentData.customKey.custom);
+        persistentData.setPersistentDataItemStack(is, persistentData.customKey.claim);
+        return is;
+    }
+
     public static ItemStack ItemStackSettings(lang.languages lang) throws IOException {
         ItemStack is = new ItemStack(Material.REDSTONE);
         ItemMeta meta = is.getItemMeta();

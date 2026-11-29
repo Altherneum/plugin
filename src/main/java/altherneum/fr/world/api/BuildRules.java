@@ -37,7 +37,7 @@ public class BuildRules implements Listener {
 
         else if (ServerBootFile.getServerType().equals(ServerBootFile.serverType.Survie)
                 || ServerBootFile.getServerType().equals(ServerBootFile.serverType.Anarchie)) {
-            return !player.getWorld().getName().equalsIgnoreCase("Spawn") || tags.hasTags(player, tags.TagsList.Build);
+            return !player.getWorld().getName().startsWith("Spawn") || tags.hasTags(player, tags.TagsList.Build);
         }
         
         else if (ServerBootFile.getServerType().equals(ServerBootFile.serverType.Hub)

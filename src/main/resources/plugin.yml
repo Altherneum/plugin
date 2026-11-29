@@ -102,6 +102,10 @@ commands:
     description: "§2Téléporte à votre lit"
     usage: "/<command>"
     aliases: [ lit, back, home ]
+  claim:
+    description: "§2Gère les claims de chunks"
+    usage: "/<command>\n/<command> [Options(String)]\n/<command> add <pseudo>\n/<command> remove <pseudo>"
+    aliases: [ claims, protection, protect ]
   island:
     description: "§2Commande d'île"
     usage: "/<command> [Options(String)]\n/<command> [Options(String)] [NOM(String)]"

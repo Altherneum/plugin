@@ -4,6 +4,8 @@ import com.google.common.io.ByteArrayDataInput;
 import com.google.common.io.ByteStreams;
 
 import altherneum.fr.chat.playerChat;
+import altherneum.fr.claim.claimEvents;
+import altherneum.fr.claim.claimManager;
 import altherneum.fr.commands.admin.removePlayerAttribute;
 import altherneum.fr.commands.admin.entity.*;
 import altherneum.fr.commands.admin.playersStorage.bonus;
@@ -21,6 +23,7 @@ import altherneum.fr.entity.clickNPC;
 import altherneum.fr.menu.api.customInventoryClick;
 import altherneum.fr.menu.api.customModelEvent;
 import altherneum.fr.menu.api.persistentDataClick;
+import altherneum.fr.menu.claim.claimMenuEvents;
 import altherneum.fr.menu.compass.compassEvents;
 import altherneum.fr.menu.island.islandEvents;
 import altherneum.fr.menu.island.islandHeadsEvents;
@@ -92,6 +95,9 @@ public class main extends JavaPlugin implements PluginMessageListener {
         }
         Bukkit.getPluginManager().registerEvents(new eventsMinecraft(), this);
         registerEvents();
+        if (claimManager.isSurvie()) {
+            claimManager.load();
+        }
         //registerEnchant(); // to debug it crash due to already been registered
         registerCommands();
         lib.hook();
@@ -223,6 +229,10 @@ public class main extends JavaPlugin implements PluginMessageListener {
         Bukkit.getPluginManager().registerEvents(new anarchieLife(), this);
         Bukkit.getPluginManager().registerEvents(new portalEvent(), this);
         Bukkit.getPluginManager().registerEvents(new customModelEvent(), this);
+        if (claimManager.isSurvie()) {
+            Bukkit.getPluginManager().registerEvents(new claimEvents(), this);
+            Bukkit.getPluginManager().registerEvents(new claimMenuEvents(), this);
+        }
     }
 
     // public static final Enchantment INSTANTMINE = new instantmine(new
@@ -269,6 +279,7 @@ public class main extends JavaPlugin implements PluginMessageListener {
         Bukkit.getPluginCommand("money").setExecutor(new money());
         Bukkit.getPluginCommand("shopsell").setExecutor(new shopSell());
         Bukkit.getPluginCommand("bed").setExecutor(new bed());
+        Bukkit.getPluginCommand("claim").setExecutor(new claimCommand());
     }
 
     @Override

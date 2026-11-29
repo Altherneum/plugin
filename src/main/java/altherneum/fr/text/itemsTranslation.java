@@ -6,6 +6,9 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 
+import altherneum.fr.claim.claim;
+import altherneum.fr.claim.claimAction;
+import altherneum.fr.claim.claimLevel;
 import altherneum.fr.menu.island.island;
 import altherneum.fr.menu.prison.pickaxe;
 import altherneum.fr.menu.prison.prisonData;
@@ -1805,6 +1808,709 @@ public class itemsTranslation {
                 }
             default:
                 return "";
+        }
+    }
+
+    public static String claimMainMenuTitle(lang.languages lang) {
+        switch (lang) {
+            case fr:
+                return "§6§lClaims";
+            case en:
+                return "§6§lClaims";
+            default:
+                return "";
+        }
+    }
+
+    public static ArrayList<String> claimMainMenuLore(lang.languages lang) {
+        ArrayList<String> lore = new ArrayList<>();
+        String commande = "/§6claim";
+        switch (lang) {
+            case fr:
+                lore.add("");
+                lore.add("§fGérez §7vos §fclaims de chunks");
+                lore.add("§fCommande§7 : " + commande);
+                lore.add("");
+                return lore;
+            case en:
+                lore.add("");
+                lore.add("§fManage §7your §fchunk claims");
+                lore.add("§fCommand§7 : " + commande);
+                lore.add("");
+                return lore;
+            default:
+                return lore;
+        }
+    }
+
+    public static String claimMenuTitle(lang.languages lang, String world, int chunkX, int chunkZ) {
+        switch (lang) {
+            case fr:
+                return "§6§lClaim §7- §f" + world + " " + chunkX + ", " + chunkZ;
+            case en:
+                return "§6§lClaim §7- §f" + world + " " + chunkX + ", " + chunkZ;
+            default:
+                return "";
+        }
+    }
+
+    public static String claimPermissionsMenuTitle(lang.languages lang, String world, int chunkX, int chunkZ) {
+        switch (lang) {
+            case fr:
+                return "§6§lPermissions §7- §f" + world + " " + chunkX + ", " + chunkZ;
+            case en:
+                return "§6§lPermissions §7- §f" + world + " " + chunkX + ", " + chunkZ;
+            default:
+                return "";
+        }
+    }
+
+    public static String claimAddFriendMenuTitle(lang.languages lang, String world, int chunkX, int chunkZ) {
+        switch (lang) {
+            case fr:
+                return "§6§lAjouter un ami §7- §f" + world + " " + chunkX + ", " + chunkZ;
+            case en:
+                return "§6§lAdd a friend §7- §f" + world + " " + chunkX + ", " + chunkZ;
+            default:
+                return "";
+        }
+    }
+
+    public static String claimRemoveFriendMenuTitle(lang.languages lang, String world, int chunkX, int chunkZ) {
+        switch (lang) {
+            case fr:
+                return "§6§lRetirer un ami §7- §f" + world + " " + chunkX + ", " + chunkZ;
+            case en:
+                return "§6§lRemove a friend §7- §f" + world + " " + chunkX + ", " + chunkZ;
+            default:
+                return "";
+        }
+    }
+
+    public static String claimDeleteMenuTitle(lang.languages lang, String world, int chunkX, int chunkZ) {
+        switch (lang) {
+            case fr:
+                return "§4§lSupprimer §7- §f" + world + " " + chunkX + ", " + chunkZ;
+            case en:
+                return "§4§lDelete §7- §f" + world + " " + chunkX + ", " + chunkZ;
+            default:
+                return "";
+        }
+    }
+
+    public static String claimInfoTitle(lang.languages lang) {
+        switch (lang) {
+            case fr:
+                return "§6§lInformations du claim";
+            case en:
+                return "§6§lClaim information";
+            default:
+                return "";
+        }
+    }
+
+    public static ArrayList<String> claimInfoLore(lang.languages lang, claim claim, int limit) {
+        ArrayList<String> lore = new ArrayList<>();
+        String friends = claim.getFriendNames();
+        switch (lang) {
+            case fr:
+                lore.add("");
+                lore.add("§fPropriétaire§7 : §6§l" + claim.getOwnerName());
+                lore.add("§fMonde§7 : §f" + claim.getWorld());
+                lore.add("§fChunk§7 : §f" + claim.getChunkX() + ", " + claim.getChunkZ());
+                lore.add("§fAmis§7 : §f" + (friends.isEmpty() ? "aucun" : friends));
+                lore.add("§fLimite§7 : §f" + (limit < 0 ? "illimitée" : limit));
+                lore.add("");
+                return lore;
+            case en:
+                lore.add("");
+                lore.add("§fOwner§7: §6§l" + claim.getOwnerName());
+                lore.add("§fWorld§7: §f" + claim.getWorld());
+                lore.add("§fChunk§7: §f" + claim.getChunkX() + ", " + claim.getChunkZ());
+                lore.add("§fFriends§7: §f" + (friends.isEmpty() ? "none" : friends));
+                lore.add("§fLimit§7: §f" + (limit < 0 ? "unlimited" : limit));
+                lore.add("");
+                return lore;
+            default:
+                return lore;
+        }
+    }
+
+    public static String claimInfoUnclaimedTitle(lang.languages lang) {
+        switch (lang) {
+            case fr:
+                return "§6§lChunk non claim";
+            case en:
+                return "§6§lUnclaimed chunk";
+            default:
+                return "";
+        }
+    }
+
+    public static ArrayList<String> claimInfoUnclaimedLore(lang.languages lang, String world, int chunkX, int chunkZ, int price, int limit) {
+        ArrayList<String> lore = new ArrayList<>();
+        switch (lang) {
+            case fr:
+                lore.add("");
+                lore.add("§fMonde§7 : §f" + world);
+                lore.add("§fChunk§7 : §f" + chunkX + ", " + chunkZ);
+                lore.add("§fPrix§7 : §6§l" + gold.FormatInt(price) + " golds");
+                lore.add("§fLimite§7 : §f" + (limit < 0 ? "illimitée" : limit));
+                lore.add("");
+                return lore;
+            case en:
+                lore.add("");
+                lore.add("§fWorld§7: §f" + world);
+                lore.add("§fChunk§7: §f" + chunkX + ", " + chunkZ);
+                lore.add("§fPrice§7: §6§l" + gold.FormatInt(price) + " gold");
+                lore.add("§fLimit§7: §f" + (limit < 0 ? "unlimited" : limit));
+                lore.add("");
+                return lore;
+            default:
+                return lore;
+        }
+    }
+
+    public static String claimInfoReservedTitle(lang.languages lang) {
+        switch (lang) {
+            case fr:
+                return "§4§lChunk réservé";
+            case en:
+                return "§4§lReserved chunk";
+            default:
+                return "";
+        }
+    }
+
+    public static ArrayList<String> claimInfoReservedLore(lang.languages lang, String owner) {
+        ArrayList<String> lore = new ArrayList<>();
+        switch (lang) {
+            case fr:
+                lore.add("");
+                lore.add("§fCe chunk est adjacent au claim de");
+                lore.add("§6§l" + owner);
+                lore.add("");
+                return lore;
+            case en:
+                lore.add("");
+                lore.add("§fThis chunk is adjacent to the claim of");
+                lore.add("§6§l" + owner);
+                lore.add("");
+                return lore;
+            default:
+                return lore;
+        }
+    }
+
+    public static String claimCreateTitle(lang.languages lang) {
+        switch (lang) {
+            case fr:
+                return "§2§lClaim ce chunk";
+            case en:
+                return "§2§lClaim this chunk";
+            default:
+                return "";
+        }
+    }
+
+    public static ArrayList<String> claimCreateLore(lang.languages lang, int price) {
+        ArrayList<String> lore = new ArrayList<>();
+        switch (lang) {
+            case fr:
+                lore.add("");
+                lore.add("§fPrix§7 : §6§l" + gold.FormatInt(price) + " golds");
+                lore.add("§7Cliquez pour claim");
+                lore.add("");
+                return lore;
+            case en:
+                lore.add("");
+                lore.add("§fPrice§7: §6§l" + gold.FormatInt(price) + " gold");
+                lore.add("§7Click to claim");
+                lore.add("");
+                return lore;
+            default:
+                return lore;
+        }
+    }
+
+    public static String claimPermissionsTitle(lang.languages lang) {
+        switch (lang) {
+            case fr:
+                return "§6§lPermissions";
+            case en:
+                return "§6§lPermissions";
+            default:
+                return "";
+        }
+    }
+
+    public static ArrayList<String> claimPermissionsLore(lang.languages lang) {
+        ArrayList<String> lore = new ArrayList<>();
+        switch (lang) {
+            case fr:
+                lore.add("");
+                lore.add("§fConfigurez les actions autorisées");
+                lore.add("§fOFF§7 : personne, §eAmis§7 : amis, §aTous§7 : tout le monde");
+                lore.add("");
+                return lore;
+            case en:
+                lore.add("");
+                lore.add("§fConfigure allowed actions");
+                lore.add("§fOFF§7: nobody, §eFriends§7: friends, §aAll§7: everyone");
+                lore.add("");
+                return lore;
+            default:
+                return lore;
+        }
+    }
+
+    public static String claimAddFriendTitle(lang.languages lang) {
+        switch (lang) {
+            case fr:
+                return "§2§lAjouter un ami";
+            case en:
+                return "§2§lAdd a friend";
+            default:
+                return "";
+        }
+    }
+
+    public static ArrayList<String> claimAddFriendLore(lang.languages lang) {
+        ArrayList<String> lore = new ArrayList<>();
+        switch (lang) {
+            case fr:
+                lore.add("");
+                lore.add("§fAjoutez un joueur en ligne");
+                lore.add("§7Pour un joueur hors ligne : §6/claim add <pseudo>");
+                lore.add("");
+                return lore;
+            case en:
+                lore.add("");
+                lore.add("§fAdd an online player");
+                lore.add("§7For an offline player: §6/claim add <name>");
+                lore.add("");
+                return lore;
+            default:
+                return lore;
+        }
+    }
+
+    public static String claimRemoveFriendTitle(lang.languages lang) {
+        switch (lang) {
+            case fr:
+                return "§4§lRetirer un ami";
+            case en:
+                return "§4§lRemove a friend";
+            default:
+                return "";
+        }
+    }
+
+    public static ArrayList<String> claimRemoveFriendLore(lang.languages lang) {
+        ArrayList<String> lore = new ArrayList<>();
+        switch (lang) {
+            case fr:
+                lore.add("");
+                lore.add("§fRetirez un ami de ce claim");
+                lore.add("");
+                return lore;
+            case en:
+                lore.add("");
+                lore.add("§fRemove a friend from this claim");
+                lore.add("");
+                return lore;
+            default:
+                return lore;
+        }
+    }
+
+    public static String claimDeleteTitle(lang.languages lang) {
+        switch (lang) {
+            case fr:
+                return "§4§lSupprimer le claim";
+            case en:
+                return "§4§lDelete the claim";
+            default:
+                return "";
+        }
+    }
+
+    public static ArrayList<String> claimDeleteLore(lang.languages lang) {
+        ArrayList<String> lore = new ArrayList<>();
+        switch (lang) {
+            case fr:
+                lore.add("");
+                lore.add("§4Aucun remboursement");
+                lore.add("§7Cliquez pour confirmer");
+                lore.add("");
+                return lore;
+            case en:
+                lore.add("");
+                lore.add("§4No refund");
+                lore.add("§7Click to confirm");
+                lore.add("");
+                return lore;
+            default:
+                return lore;
+        }
+    }
+
+    public static String claimDeleteInfoTitle(lang.languages lang) {
+        switch (lang) {
+            case fr:
+                return "§4§lConfirmation";
+            case en:
+                return "§4§lConfirmation";
+            default:
+                return "";
+        }
+    }
+
+    public static ArrayList<String> claimDeleteInfoLore(lang.languages lang, claim claim, int price) {
+        ArrayList<String> lore = new ArrayList<>();
+        switch (lang) {
+            case fr:
+                lore.add("");
+                lore.add("§fMonde§7 : §f" + claim.getWorld());
+                lore.add("§fChunk§7 : §f" + claim.getChunkX() + ", " + claim.getChunkZ());
+                lore.add("§fPrix payé§7 : §6§l" + gold.FormatInt(price) + " golds");
+                lore.add("§4Aucun remboursement");
+                lore.add("");
+                return lore;
+            case en:
+                lore.add("");
+                lore.add("§fWorld§7: §f" + claim.getWorld());
+                lore.add("§fChunk§7: §f" + claim.getChunkX() + ", " + claim.getChunkZ());
+                lore.add("§fPrice paid§7: §6§l" + gold.FormatInt(price) + " gold");
+                lore.add("§4No refund");
+                lore.add("");
+                return lore;
+            default:
+                return lore;
+        }
+    }
+
+    public static String claimBackTitle(lang.languages lang) {
+        switch (lang) {
+            case fr:
+                return "§6§lRetour";
+            case en:
+                return "§6§lBack";
+            default:
+                return "";
+        }
+    }
+
+    public static ArrayList<String> claimBackLore(lang.languages lang) {
+        ArrayList<String> lore = new ArrayList<>();
+        switch (lang) {
+            case fr:
+                lore.add("");
+                lore.add("§7Retour au menu précédent");
+                lore.add("");
+                return lore;
+            case en:
+                lore.add("");
+                lore.add("§7Back to the previous menu");
+                lore.add("");
+                return lore;
+            default:
+                return lore;
+        }
+    }
+
+    public static String claimCloseTitle(lang.languages lang) {
+        switch (lang) {
+            case fr:
+                return "§4§lFermer";
+            case en:
+                return "§4§lClose";
+            default:
+                return "";
+        }
+    }
+
+    public static String claimConfirmTitle(lang.languages lang) {
+        switch (lang) {
+            case fr:
+                return "§2§lConfirmer";
+            case en:
+                return "§2§lConfirm";
+            default:
+                return "";
+        }
+    }
+
+    public static ArrayList<String> claimConfirmLore(lang.languages lang) {
+        ArrayList<String> lore = new ArrayList<>();
+        switch (lang) {
+            case fr:
+                lore.add("");
+                lore.add("§7Supprime définitivement ce claim");
+                lore.add("");
+                return lore;
+            case en:
+                lore.add("");
+                lore.add("§7Permanently deletes this claim");
+                lore.add("");
+                return lore;
+            default:
+                return lore;
+        }
+    }
+
+    public static String claimCancelTitle(lang.languages lang) {
+        switch (lang) {
+            case fr:
+                return "§4§lAnnuler";
+            case en:
+                return "§4§lCancel";
+            default:
+                return "";
+        }
+    }
+
+    public static ArrayList<String> claimCancelLore(lang.languages lang) {
+        ArrayList<String> lore = new ArrayList<>();
+        switch (lang) {
+            case fr:
+                lore.add("");
+                lore.add("§7Annule la suppression");
+                lore.add("");
+                return lore;
+            case en:
+                lore.add("");
+                lore.add("§7Cancels the deletion");
+                lore.add("");
+                return lore;
+            default:
+                return lore;
+        }
+    }
+
+    public static String claimActionName(lang.languages lang, claimAction action) {
+        switch (lang) {
+            case fr:
+                switch (action) {
+                    case BREAK:
+                        return "§6Casser";
+                    case PLACE:
+                        return "§6Placer";
+                    case CONTAINER:
+                        return "§6Conteneurs";
+                    case INTERACT:
+                        return "§6Utiliser";
+                    case PLACE_ITEM:
+                        return "§6Placer via clic droit";
+                    case KILL_PASSIVE:
+                        return "§6Tuer animaux";
+                    case KILL_HOSTILE:
+                        return "§6Tuer monstres";
+                    case ENTITY_INTERACT:
+                        return "§6Interagir entités";
+                    case PVP:
+                        return "§6PvP";
+                    default:
+                        return "";
+                }
+            case en:
+                switch (action) {
+                    case BREAK:
+                        return "§6Break";
+                    case PLACE:
+                        return "§6Place";
+                    case CONTAINER:
+                        return "§6Containers";
+                    case INTERACT:
+                        return "§6Use";
+                    case PLACE_ITEM:
+                        return "§6Place via right click";
+                    case KILL_PASSIVE:
+                        return "§6Kill animals";
+                    case KILL_HOSTILE:
+                        return "§6Kill monsters";
+                    case ENTITY_INTERACT:
+                        return "§6Interact entities";
+                    case PVP:
+                        return "§6PvP";
+                    default:
+                        return "";
+                }
+            default:
+                return "";
+        }
+    }
+
+    public static ArrayList<String> claimActionLore(lang.languages lang, claimAction action) {
+        ArrayList<String> lore = new ArrayList<>();
+        switch (lang) {
+            case fr:
+                lore.add("");
+                lore.add("§7Colonne d'action");
+                lore.add("§7Cliquez sur une cellule en dessous");
+                lore.add("");
+                return lore;
+            case en:
+                lore.add("");
+                lore.add("§7Action column");
+                lore.add("§7Click a cell below");
+                lore.add("");
+                return lore;
+            default:
+                return lore;
+        }
+    }
+
+    public static String claimLevelName(lang.languages lang, claimLevel level) {
+        switch (lang) {
+            case fr:
+                switch (level) {
+                    case OFF:
+                        return "§4OFF";
+                    case FRIENDS:
+                        return "§eAmis";
+                    case ALL:
+                        return "§aTous";
+                    default:
+                        return "";
+                }
+            case en:
+                switch (level) {
+                    case OFF:
+                        return "§4OFF";
+                    case FRIENDS:
+                        return "§eFriends";
+                    case ALL:
+                        return "§aAll";
+                    default:
+                        return "";
+                }
+            default:
+                return "";
+        }
+    }
+
+    public static ArrayList<String> claimLevelSelectedLore(lang.languages lang) {
+        ArrayList<String> lore = new ArrayList<>();
+        switch (lang) {
+            case fr:
+                lore.add("");
+                lore.add("§2Niveau actuellement sélectionné");
+                lore.add("");
+                return lore;
+            case en:
+                lore.add("");
+                lore.add("§2Currently selected level");
+                lore.add("");
+                return lore;
+            default:
+                return lore;
+        }
+    }
+
+    public static ArrayList<String> claimLevelClickLore(lang.languages lang) {
+        ArrayList<String> lore = new ArrayList<>();
+        switch (lang) {
+            case fr:
+                lore.add("");
+                lore.add("§7Cliquez pour sélectionner ce niveau");
+                lore.add("");
+                return lore;
+            case en:
+                lore.add("");
+                lore.add("§7Click to select this level");
+                lore.add("");
+                return lore;
+            default:
+                return lore;
+        }
+    }
+
+    public static ArrayList<String> claimPlayerHeadAddLore(lang.languages lang, OfflinePlayer offlinePlayer) {
+        ArrayList<String> lore = new ArrayList<>();
+        switch (lang) {
+            case fr:
+                lore.add("§7Cliquez pour ajouter cet ami");
+                return lore;
+            case en:
+                lore.add("§7Click to add this friend");
+                return lore;
+            default:
+                return lore;
+        }
+    }
+
+    public static ArrayList<String> claimPlayerHeadRemoveLore(lang.languages lang, OfflinePlayer offlinePlayer) {
+        ArrayList<String> lore = new ArrayList<>();
+        switch (lang) {
+            case fr:
+                lore.add("§7Cliquez pour retirer cet ami");
+                return lore;
+            case en:
+                lore.add("§7Click to remove this friend");
+                return lore;
+            default:
+                return lore;
+        }
+    }
+
+    public static String claimNoFriendsTitle(lang.languages lang) {
+        switch (lang) {
+            case fr:
+                return "§4§lAucun ami";
+            case en:
+                return "§4§lNo friends";
+            default:
+                return "";
+        }
+    }
+
+    public static ArrayList<String> claimNoFriendsLore(lang.languages lang) {
+        ArrayList<String> lore = new ArrayList<>();
+        switch (lang) {
+            case fr:
+                lore.add("");
+                lore.add("§7Ce claim n'a aucun ami");
+                lore.add("");
+                return lore;
+            case en:
+                lore.add("");
+                lore.add("§7This claim has no friends");
+                lore.add("");
+                return lore;
+            default:
+                return lore;
+        }
+    }
+
+    public static String claimNoPlayersTitle(lang.languages lang) {
+        switch (lang) {
+            case fr:
+                return "§4§lAucun joueur disponible";
+            case en:
+                return "§4§lNo player available";
+            default:
+                return "";
+        }
+    }
+
+    public static ArrayList<String> claimNoPlayersLore(lang.languages lang) {
+        ArrayList<String> lore = new ArrayList<>();
+        switch (lang) {
+            case fr:
+                lore.add("");
+                lore.add("§7Aucun joueur en ligne à ajouter");
+                lore.add("§7Utilisez §6/claim add <pseudo>");
+                lore.add("");
+                return lore;
+            case en:
+                lore.add("");
+                lore.add("§7No online player to add");
+                lore.add("§7Use §6/claim add <name>");
+                lore.add("");
+                return lore;
+            default:
+                return lore;
         }
     }
 }
