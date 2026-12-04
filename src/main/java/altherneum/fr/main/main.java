@@ -102,6 +102,9 @@ public class main extends JavaPlugin implements PluginMessageListener {
         registerCommands();
         lib.hook();
         scheduler.start();
+        // Nettoie les anciennes boss bars persistantes puis (re)démarre celles des joueurs en ligne
+        BossBarMessage.cleanupLegacyBars();
+        BossBarMessage.startOnlinePlayers();
         /*
          * 
          */
@@ -143,6 +146,7 @@ public class main extends JavaPlugin implements PluginMessageListener {
     @Override
     public void onDisable() {
         logger.info("Plugin Disabled");
+        BossBarMessage.stopAll();
         try {
             messages.botStop();
         } catch (Exception e) {
