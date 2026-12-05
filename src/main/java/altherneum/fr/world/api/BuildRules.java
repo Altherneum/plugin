@@ -123,6 +123,7 @@ public class BuildRules implements Listener {
         if (!e.getAction().equals(Action.PHYSICAL) || e.getClickedBlock() == null) {
             return;
         }
+
         Material type = e.getClickedBlock().getType();
         if ((type.equals(Material.FARMLAND) || type.equals(Material.TURTLE_EGG)) && !GetCanBuild(e.getPlayer())) {
             e.setCancelled(true);
