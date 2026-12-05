@@ -10,6 +10,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.entity.EntityChangeBlockEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.ProjectileHitEvent;
 import org.bukkit.event.hanging.HangingBreakByEntityEvent;
@@ -100,6 +101,30 @@ public class BuildRules implements Listener {
     @EventHandler
     public void onBuild(BlockPlaceEvent e) throws IOException {
         if (!GetCanBuild(e.getPlayer())) {
+            e.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onEntityChangeBlock(EntityChangeBlockEvent e) throws IOException {
+        if (!(e.getEntity() instanceof Player player)) {
+            return;
+        }
+
+        Material type = e.getBlock().getType();
+        boolean trample = (type.equals(Material.FARMLAND) && e.getTo().equals(Material.DIRT)) || type.equals(Material.TURTLE_EGG);
+        if (trample && !GetCanBuild(player)) {
+            e.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onTrample(PlayerInteractEvent e) throws IOException {
+        if (!e.getAction().equals(Action.PHYSICAL) || e.getClickedBlock() == null) {
+            return;
+        }
+        Material type = e.getClickedBlock().getType();
+        if ((type.equals(Material.FARMLAND) || type.equals(Material.TURTLE_EGG)) && !GetCanBuild(e.getPlayer())) {
             e.setCancelled(true);
         }
     }
