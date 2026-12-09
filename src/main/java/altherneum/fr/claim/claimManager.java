@@ -317,13 +317,7 @@ public class claimManager {
 
     public static boolean canBypass(Player player) {
         try {
-            if (!tags.hasTags(player, tags.TagsList.Admin)) {
-                return false;
-            }
-            if (tags.hasTags(player, tags.TagsList.Build)) {
-                return true;
-            }
-            return tags.hasTags(player, tags.TagsList.Builder);
+            return tags.hasTags(player, tags.TagsList.Admin) && tags.hasTags(player, tags.TagsList.Build);
         } catch (IOException e) {
             return false;
         }
