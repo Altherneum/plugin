@@ -39,6 +39,17 @@ public class claimItems {
         return is;
     }
 
+    public static ItemStack ItemStackClaimList(lang.languages lang, List<claim> claims, int limit) {
+        ItemStack is = new ItemStack(Material.MAP);
+        ItemMeta meta = is.getItemMeta();
+        meta.setDisplayName(itemsTranslation.claimListMenuItemTitle(lang));
+        meta.setLore(itemsTranslation.claimListMenuItemLore(lang, claims, limit));
+        is.setItemMeta(meta);
+        persistentData.setPersistentDataItemStack(is, persistentData.customKey.custom);
+        persistentData.setPersistentDataItemStack(is, persistentData.customKey.claimlist);
+        return is;
+    }
+
     public static ItemStack ItemStackInfoUnclaimed(lang.languages lang, String world, int chunkX, int chunkZ, int price, int limit) {
         ItemStack is = new ItemStack(Material.BOOK);
         ItemMeta meta = is.getItemMeta();
@@ -181,17 +192,6 @@ public class claimItems {
         return is;
     }
 
-    public static ItemStack ItemStackActionHeader(lang.languages lang, claimAction action) {
-        ItemStack is = new ItemStack(action.getIcon());
-        ItemMeta meta = is.getItemMeta();
-        meta.setDisplayName(itemsTranslation.claimActionName(lang, action));
-        meta.setLore(itemsTranslation.claimActionLore(lang, action));
-        is.setItemMeta(meta);
-        persistentData.setPersistentDataItemStack(is, persistentData.customKey.custom);
-        persistentData.setPersistentDataItemStack(is, persistentData.customKey.claiminfo);
-        return is;
-    }
-
     public static ItemStack ItemStackLevelCell(lang.languages lang, claimAction action, claimLevel level, boolean selected) {
         Material material;
         if (selected) {
@@ -204,7 +204,7 @@ public class claimItems {
                     material = Material.YELLOW_STAINED_GLASS_PANE;
                     break;
                 case ALL:
-                    material = Material.LIME_STAINED_GLASS_PANE;
+                    material = Material.RED_STAINED_GLASS_PANE;
                     break;
                 case OFF:
                 default:
@@ -215,12 +215,10 @@ public class claimItems {
 
         ItemStack is = new ItemStack(material);
         ItemMeta meta = is.getItemMeta();
+        meta.setDisplayName(itemsTranslation.claimLevelName(lang, level) + " §7- " + itemsTranslation.claimActionName(lang, action));
         if (selected) {
-            meta.setDisplayName(itemsTranslation.claimLevelName(lang, level) + " §7- "
-                    + itemsTranslation.claimActionName(lang, action));
             meta.setLore(itemsTranslation.claimLevelSelectedLore(lang));
         } else {
-            meta.setDisplayName(itemsTranslation.claimLevelName(lang, level));
             meta.setLore(itemsTranslation.claimLevelClickLore(lang));
         }
         is.setItemMeta(meta);

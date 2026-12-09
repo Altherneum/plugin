@@ -4,6 +4,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Chunk;
 import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
+import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -23,6 +24,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -32,10 +34,12 @@ import java.util.logging.Level;
 public class claimManager {
     private static final Map<String, claim> claims = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> lastMessage = new ConcurrentHashMap<>();
+    private static final Map<UUID, claim> lastZone = new ConcurrentHashMap<>();
     private static FileConfiguration config;
 
     public static void load() {
         claims.clear();
+        lastZone.clear();
         if (!isSurvie()) {
             return;
         }
@@ -202,6 +206,14 @@ public class claimManager {
         return result;
     }
 
+    public static List<claim> getSortedClaims(UUID owner) {
+        List<claim> result = getClaims(owner);
+        result.sort(Comparator.comparing(claim::getWorld, String.CASE_INSENSITIVE_ORDER)
+                .thenComparingInt(claim::getChunkX)
+                .thenComparingInt(claim::getChunkZ));
+        return result;
+    }
+
     public static int countClaims(UUID owner) {
         return getClaims(owner).size();
     }
@@ -262,7 +274,7 @@ public class claimManager {
             return true;
         }
 
-        if (isAdmin(player)) {
+        if (canBypass(player)) {
             return true;
         }
 
@@ -298,6 +310,20 @@ public class claimManager {
     public static boolean isAdmin(Player player) {
         try {
             return tags.hasTags(player, tags.TagsList.Admin);
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
+    public static boolean canBypass(Player player) {
+        try {
+            if (!tags.hasTags(player, tags.TagsList.Admin)) {
+                return false;
+            }
+            if (tags.hasTags(player, tags.TagsList.Build)) {
+                return true;
+            }
+            return tags.hasTags(player, tags.TagsList.Builder);
         } catch (IOException e) {
             return false;
         }
@@ -389,6 +415,7 @@ public class claimManager {
             claim.save();
             claims.put(claim.getKey(), claim);
             player.sendMessage(textTranslation.claimCreated(playerLang.getPlayerLang(player), world.getName(), chunk.getX(), chunk.getZ(), price));
+            player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 0.8f, 1.2f);
             return claim;
         } catch (IOException e) {
             player.sendMessage(textTranslation.claimError(playerLang.getPlayerLang(player)));
@@ -415,6 +442,7 @@ public class claimManager {
         }
         claims.remove(claim.getKey());
         player.sendMessage(textTranslation.claimDeleted(playerLang.getPlayerLang(player), claim.getWorld(), claim.getChunkX(), claim.getChunkZ()));
+        player.playSound(player.getLocation(), Sound.ENTITY_ITEM_BREAK, 0.8f, 1.0f);
         return true;
     }
 
@@ -442,6 +470,52 @@ public class claimManager {
         }
 
         player.sendMessage(textTranslation.claimProtected(playerLang.getPlayerLang(player), owner));
+    }
+
+    public static void handleClaimEntry(Player player, Location location) {
+        if (player == null || location == null || location.getWorld() == null || !isSurvie()) {
+            return;
+        }
+
+        claim current = getClaimAt(location);
+        List<claim> protecting = getProtectingClaims(location);
+        claim zone;
+        if (current != null) {
+            zone = current;
+        } else if (!protecting.isEmpty()) {
+            zone = protecting.get(0);
+        } else {
+            zone = null;
+        }
+
+        UUID uuid = player.getUniqueId();
+        claim previousZone = lastZone.remove(uuid);
+        if (zone != null) {
+            lastZone.put(uuid, zone);
+        }
+
+        if (sameZone(previousZone, zone)) {
+            return;
+        }
+
+        if (previousZone != null) {
+            player.sendMessage(textTranslation.claimLeft(playerLang.getPlayerLang(player), previousZone.getOwnerName()));
+        }
+
+        if (zone != null) {
+            player.sendMessage(textTranslation.claimEntered(playerLang.getPlayerLang(player), zone.getOwnerName()));
+            player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_PLING, 0.8f, 1.2f);
+        }
+    }
+
+    private static boolean sameZone(claim first, claim second) {
+        if (first == null && second == null) {
+            return true;
+        }
+        if (first == null || second == null) {
+            return false;
+        }
+        return first.getKey().equals(second.getKey());
     }
 
     public static Collection<claim> getAllClaims() {

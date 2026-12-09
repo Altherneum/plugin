@@ -1111,6 +1111,28 @@ public class textTranslation {
         }
     }
 
+    public static String claimEntered(lang.languages lang, String owner) {
+        switch (lang) {
+            case fr:
+                return System(lang) + "§fVous entrez dans le claim de §6§l" + owner;
+            case en:
+                return System(lang) + "§fYou enter the claim of §6§l" + owner;
+            default:
+                return "";
+        }
+    }
+
+    public static String claimLeft(lang.languages lang, String owner) {
+        switch (lang) {
+            case fr:
+                return System(lang) + "§fVous quittez le claim de §6§l" + owner;
+            case en:
+                return System(lang) + "§fYou leave the claim of §6§l" + owner;
+            default:
+                return "";
+        }
+    }
+
     public static String claimFriendAdded(lang.languages lang, String name) {
         switch (lang) {
             case fr:

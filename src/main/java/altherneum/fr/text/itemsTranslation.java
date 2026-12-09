@@ -1843,6 +1843,49 @@ public class itemsTranslation {
         }
     }
 
+    public static String claimListMenuItemTitle(lang.languages lang) {
+        switch (lang) {
+            case fr:
+                return "§6§lMes claims";
+            case en:
+                return "§6§lMy claims";
+            default:
+                return "";
+        }
+    }
+
+    public static ArrayList<String> claimListMenuItemLore(lang.languages lang, List<claim> claims, int limit) {
+        ArrayList<String> lore = new ArrayList<>();
+        switch (lang) {
+            case fr:
+                lore.add("");
+                lore.add("§fTotal§7 : §f" + claims.size() + "/" + (limit < 0 ? "∞" : limit));
+                if (claims.isEmpty()) {
+                    lore.add("§7Aucun claim");
+                } else {
+                    for (claim claim : claims) {
+                        lore.add("§6* §f" + claim.getWorld() + " §7(" + claim.getChunkX() + ", " + claim.getChunkZ() + ")");
+                    }
+                }
+                lore.add("");
+                return lore;
+            case en:
+                lore.add("");
+                lore.add("§fTotal§7: §f" + claims.size() + "/" + (limit < 0 ? "∞" : limit));
+                if (claims.isEmpty()) {
+                    lore.add("§7No claim");
+                } else {
+                    for (claim claim : claims) {
+                        lore.add("§6* §f" + claim.getWorld() + " §7(" + claim.getChunkX() + ", " + claim.getChunkZ() + ")");
+                    }
+                }
+                lore.add("");
+                return lore;
+            default:
+                return lore;
+        }
+    }
+
     public static String claimMenuTitle(lang.languages lang, String world, int chunkX, int chunkZ) {
         switch (lang) {
             case fr:
@@ -2338,26 +2381,6 @@ public class itemsTranslation {
                 }
             default:
                 return "";
-        }
-    }
-
-    public static ArrayList<String> claimActionLore(lang.languages lang, claimAction action) {
-        ArrayList<String> lore = new ArrayList<>();
-        switch (lang) {
-            case fr:
-                lore.add("");
-                lore.add("§7Colonne d'action");
-                lore.add("§7Cliquez sur une cellule en dessous");
-                lore.add("");
-                return lore;
-            case en:
-                lore.add("");
-                lore.add("§7Action column");
-                lore.add("§7Click a cell below");
-                lore.add("");
-                return lore;
-            default:
-                return lore;
         }
     }
 

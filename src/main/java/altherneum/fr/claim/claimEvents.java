@@ -2,6 +2,7 @@ package altherneum.fr.claim;
 
 import com.destroystokyo.paper.event.block.TNTPrimeEvent;
 
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
@@ -48,6 +49,8 @@ import org.bukkit.event.player.PlayerBucketFillEvent;
 import org.bukkit.event.player.PlayerHarvestBlockEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerMoveEvent;
+import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.event.entity.PlayerLeashEntityEvent;
 import org.bukkit.event.player.PlayerUnleashEntityEvent;
 import org.bukkit.event.player.PlayerShearEntityEvent;
@@ -62,6 +65,29 @@ import java.io.IOException;
 import java.util.List;
 
 public class claimEvents implements Listener {
+    @EventHandler
+    public void onMove(PlayerMoveEvent e) {
+        Location from = e.getFrom();
+        Location to = e.getTo();
+        if (to == null) {
+            return;
+        }
+
+        if (from.getWorld() != null && to.getWorld() != null
+                && from.getWorld().equals(to.getWorld())
+                && from.getChunk().getX() == to.getChunk().getX()
+                && from.getChunk().getZ() == to.getChunk().getZ()) {
+            return;
+        }
+
+        claimManager.handleClaimEntry(e.getPlayer(), to);
+    }
+
+    @EventHandler
+    public void onTeleport(PlayerTeleportEvent e) {
+        claimManager.handleClaimEntry(e.getPlayer(), e.getTo());
+    }
+
     @EventHandler
     public void onBreak(BlockBreakEvent e) throws IOException {
         deny(e.getPlayer(), e.getBlock(), claimAction.BREAK, e);

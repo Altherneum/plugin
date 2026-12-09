@@ -50,6 +50,7 @@ public class claimMenu {
             }
         }
 
+        inventoryBuilder.getInventory().setItem(6, claimItems.ItemStackClaimList(lang, claimManager.getSortedClaims(player.getUniqueId()), claimManager.getClaimLimit(player)));
         inventoryBuilder.getInventory().setItem(8, claimItems.ItemStackBackToCompass(lang));
         player.openInventory(inventoryBuilder.getInventory());
     }
@@ -60,10 +61,9 @@ public class claimMenu {
         claimAction[] actions = claimAction.values();
         for (int i = 0; i < actions.length; i++) {
             claimAction action = actions[i];
-            inventoryBuilder.getInventory().setItem(i, claimItems.ItemStackActionHeader(lang, action));
-            inventoryBuilder.getInventory().setItem(9 + i, claimItems.ItemStackLevelCell(lang, action, claimLevel.OFF, claim.getLevel(action).equals(claimLevel.OFF)));
-            inventoryBuilder.getInventory().setItem(18 + i, claimItems.ItemStackLevelCell(lang, action, claimLevel.FRIENDS, claim.getLevel(action).equals(claimLevel.FRIENDS)));
-            inventoryBuilder.getInventory().setItem(27 + i, claimItems.ItemStackLevelCell(lang, action, claimLevel.ALL, claim.getLevel(action).equals(claimLevel.ALL)));
+            inventoryBuilder.getInventory().setItem(i, claimItems.ItemStackLevelCell(lang, action, claimLevel.OFF, claim.getLevel(action).equals(claimLevel.OFF)));
+            inventoryBuilder.getInventory().setItem(9 + i, claimItems.ItemStackLevelCell(lang, action, claimLevel.FRIENDS, claim.getLevel(action).equals(claimLevel.FRIENDS)));
+            inventoryBuilder.getInventory().setItem(18 + i, claimItems.ItemStackLevelCell(lang, action, claimLevel.ALL, claim.getLevel(action).equals(claimLevel.ALL)));
         }
         inventoryBuilder.getInventory().setItem(49, claimItems.ItemStackBack(lang));
         inventoryBuilder.getInventory().setItem(53, claimItems.ItemStackClose(lang));

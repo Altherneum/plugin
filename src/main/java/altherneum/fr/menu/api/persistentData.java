@@ -121,6 +121,6 @@ public class persistentData {
 
         weapon,
 
-        claim, claimcreate, claimpermissions, claimaddfriend, claimremovefriend, claimdelete, claimdeleteconfirm, claimcancel, claimback, claimbackcompass, claimactioncell, claimplayerhead, claiminfo, claimclose
+        claim, claimcreate, claimpermissions, claimaddfriend, claimremovefriend, claimdelete, claimdeleteconfirm, claimcancel, claimback, claimbackcompass, claimactioncell, claimplayerhead, claiminfo, claimclose, claimlist
     }
 }
