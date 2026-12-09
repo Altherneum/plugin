@@ -66,7 +66,7 @@ import java.util.List;
 
 public class claimEvents implements Listener {
     @EventHandler
-    public void onMove(PlayerMoveEvent e) {
+    public void onMove(PlayerMoveEvent e) throws IOException {
         Location from = e.getFrom();
         Location to = e.getTo();
         if (to == null) {
@@ -84,7 +84,7 @@ public class claimEvents implements Listener {
     }
 
     @EventHandler
-    public void onTeleport(PlayerTeleportEvent e) {
+    public void onTeleport(PlayerTeleportEvent e) throws IOException {
         claimManager.handleClaimEntry(e.getPlayer(), e.getTo());
     }
 
