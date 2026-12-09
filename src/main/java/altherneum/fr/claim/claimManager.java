@@ -488,7 +488,7 @@ public class claimManager {
             lastZone.put(uuid, zone);
         }
 
-        if (sameZone(previousZone, zone)) {
+        if (sameOwner(previousZone, zone)) {
             return;
         }
 
@@ -502,14 +502,14 @@ public class claimManager {
         }
     }
 
-    private static boolean sameZone(claim first, claim second) {
+    private static boolean sameOwner(claim first, claim second) {
         if (first == null && second == null) {
             return true;
         }
         if (first == null || second == null) {
             return false;
         }
-        return first.getKey().equals(second.getKey());
+        return first.getOwner().equals(second.getOwner());
     }
 
     public static Collection<claim> getAllClaims() {
