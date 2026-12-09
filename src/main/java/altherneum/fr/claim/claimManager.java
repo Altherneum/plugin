@@ -466,7 +466,7 @@ public class claimManager {
         player.sendMessage(textTranslation.claimProtected(playerLang.getPlayerLang(player), owner));
     }
 
-    public static void handleClaimEntry(Player player, Location location) {
+    public static void handleClaimEntry(Player player, Location location) throws IOException {
         if (player == null || location == null || location.getWorld() == null || !isSurvie()) {
             return;
         }
