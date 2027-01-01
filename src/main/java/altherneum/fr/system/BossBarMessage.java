@@ -107,8 +107,8 @@ public class BossBarMessage implements Listener {
     }
 
     public static void sendBossBar(Player player) throws IOException {
-        // Paramètre du joueur : la boss bar n'est affichée que si elle est activée
-        if (!playerHasBossBarEnabled(player)) {
+        // Paramètre du joueur : la boss bar est affichée par défaut, sauf si elle est masquée
+        if (playerHasBossBarHidden(player)) {
             return;
         }
 
@@ -162,31 +162,34 @@ public class BossBarMessage implements Listener {
     }
 
     /**
-     * Active ou désactive la boss bar pour un joueur.
+     * Affiche ou masque la boss bar pour un joueur.
      * La valeur est sauvegardée dans le fichier du joueur (playerFile.yml), comme
-     * pour les autres paramètres persistés.
+     * pour les autres paramètres persistés : "bossBar" à true masque la bar,
+     * une valeur absente (null) l'affiche.
      */
     public static void toggleBossBar(Player player) throws IOException {
         File file = getDataStorage.playerFile(player);
         FileConfiguration fileConfiguration = YamlConfiguration.loadConfiguration(file);
-        boolean isOn = playerHasBossBarEnabled(player);
+        boolean isHidden = playerHasBossBarHidden(player);
 
-        if (isOn) {
-            // Passage en OFF : retire immédiatement la bar visible
-            stopBossBar(player);
+        if (isHidden) {
+            // Passage en affiché : retire la valeur pour revenir au comportement par défaut
             fileConfiguration.set("bossBar", null);
+            fileConfiguration.save(file);
+            sendBossBar(player);
         } else {
-            // Passage en ON : la bar est activée dès le prochain jour
+            // Passage en caché : retire immédiatement la bar visible
+            stopBossBar(player);
             fileConfiguration.set("bossBar", true);
+            fileConfiguration.save(file);
         }
-        fileConfiguration.save(file);
     }
 
     /**
-     * Vérifie si la boss bar est activée pour un joueur
+     * Vérifie si la boss bar est masquée pour un joueur (false par défaut)
      */
-    public static boolean playerHasBossBarEnabled(Player player) throws IOException {
-        return getDataStorage.playerFileConfiguration(player).getBoolean("bossBar");
+    public static boolean playerHasBossBarHidden(Player player) throws IOException {
+        return getDataStorage.playerFileConfiguration(player).getBoolean("bossBar", false);
     }
 
 

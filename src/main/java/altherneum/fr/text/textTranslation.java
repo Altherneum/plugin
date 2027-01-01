@@ -929,15 +929,15 @@ public class textTranslation {
         }
     }
 
-    public static String BossBarSetting(lang.languages lang, boolean show) {
+    public static String BossBarSetting(lang.languages lang, boolean hidden) {
         String text = "";
-        if (!show && lang.equals(lang.fr)) {
+        if (!hidden && lang.equals(lang.fr)) {
             text += "§2bar de boss affichée";
-        } else if (show && lang.equals(lang.fr)) {
+        } else if (hidden && lang.equals(lang.fr)) {
             text += "§4bar de boss cachée";
-        } else if (!show && lang.equals(lang.en)) {
+        } else if (!hidden && lang.equals(lang.en)) {
             text += "§2boss bar shown";
-        } else if (show && lang.equals(lang.en)) {
+        } else if (hidden && lang.equals(lang.en)) {
             text += "§4boss bar hidden";
         }
 

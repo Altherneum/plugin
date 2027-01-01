@@ -82,7 +82,7 @@ public class settingsEvents implements Listener {
                 e.getClickedInventory().close();
                 BossBarMessage.toggleBossBar((Player) e.getWhoClicked());
                 lang.languages lang = playerLang.getPlayerLang((Player) e.getWhoClicked());
-                e.getWhoClicked().sendMessage(textTranslation.BossBarSetting(lang, BossBarMessage.playerHasBossBarEnabled((Player) e.getWhoClicked())));
+                e.getWhoClicked().sendMessage(textTranslation.BossBarSetting(lang, BossBarMessage.playerHasBossBarHidden((Player) e.getWhoClicked())));
             }
         }
     }
