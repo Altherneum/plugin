@@ -12,6 +12,7 @@ import altherneum.fr.chat.playerChat;
 import altherneum.fr.menu.api.persistentData;
 import altherneum.fr.menu.compass.compassEvents;
 import altherneum.fr.player.ResourcePackHandler;
+import altherneum.fr.system.BossBarMessage;
 import altherneum.fr.system.getDataStorage;
 import altherneum.fr.text.lang;
 import altherneum.fr.text.playerLang;
@@ -69,6 +70,19 @@ public class settingsEvents implements Listener {
                 playerChat.toggleChatSetting((Player) e.getWhoClicked());
                 lang.languages lang = playerLang.getPlayerLang((Player)e.getWhoClicked());
                 e.getWhoClicked().sendMessage(textTranslation.chatSetting(lang, getDataStorage.playerFileConfiguration((Player)e.getWhoClicked()).getBoolean("chatSetting")));
+            }
+        }
+    }
+
+    @EventHandler
+    public void PlayerClickBossBar(InventoryClickEvent e)
+            throws IllegalArgumentException, IOException {
+        if (e.getCurrentItem() != null) {
+            if (persistentData.hasPersistentDataItemStack(e.getCurrentItem(), persistentData.customKey.bossbarsettings)) {
+                e.getClickedInventory().close();
+                BossBarMessage.toggleBossBar((Player) e.getWhoClicked());
+                lang.languages lang = playerLang.getPlayerLang((Player) e.getWhoClicked());
+                e.getWhoClicked().sendMessage(textTranslation.BossBarSetting(lang, BossBarMessage.playerHasBossBarEnabled((Player) e.getWhoClicked())));
             }
         }
     }

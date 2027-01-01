@@ -929,6 +929,28 @@ public class textTranslation {
         }
     }
 
+    public static String BossBarSetting(lang.languages lang, boolean show) {
+        String text = "";
+        if (!show && lang.equals(lang.fr)) {
+            text += "§2bar de boss affichée";
+        } else if (show && lang.equals(lang.fr)) {
+            text += "§4bar de boss cachée";
+        } else if (!show && lang.equals(lang.en)) {
+            text += "§2boss bar shown";
+        } else if (show && lang.equals(lang.en)) {
+            text += "§4boss bar hidden";
+        }
+
+        switch (lang) {
+            case fr:
+                return System(lang) + "§fBar de boss : " + text;
+            case en:
+                return System(lang) + "§fBoss bar : " + text;
+            default:
+                return "";
+        }
+    }
+
     public static String RemoveDeathAnarchie(lang.languages lang, int count) {
         switch (lang) {
             case fr:

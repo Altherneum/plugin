@@ -54,4 +54,15 @@ public class settingsItems {
         persistentData.setPersistentDataItemStack(is, persistentData.customKey.chatsetting);
         return is;
     }
+
+    public static ItemStack ItemStackBossBar(lang.languages lang) throws IOException {
+        ItemStack is = new ItemStack(Material.DRAGON_EGG);
+        ItemMeta meta = is.getItemMeta();
+        meta.setDisplayName(itemsTranslation.BossBarTitle(lang));
+        meta.setLore(itemsTranslation.BossBarLore(lang));
+        is.setItemMeta(meta);
+        persistentData.setPersistentDataItemStack(is, persistentData.customKey.custom);
+        persistentData.setPersistentDataItemStack(is, persistentData.customKey.bossbarsettings);
+        return is;
+    }
 }

@@ -6,6 +6,8 @@ import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
 import org.bukkit.boss.BossBar;
 import org.bukkit.boss.KeyedBossBar;
+import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -16,12 +18,15 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
 
 import altherneum.fr.main.main;
+import altherneum.fr.system.getDataStorage;
 import altherneum.fr.text.textTranslation;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.io.File;
+import java.io.IOException;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
@@ -41,7 +46,7 @@ public class BossBarMessage implements Listener {
     }
 
     @EventHandler
-    public void onPlayerJoinStartBar(PlayerJoinEvent e) {
+    public void onPlayerJoinStartBar(PlayerJoinEvent e) throws IOException {
         sendBossBar(e.getPlayer());
     }
 
@@ -79,7 +84,7 @@ public class BossBarMessage implements Listener {
      * Démarre la boss bar de tous les joueurs déjà en ligne.
      * Utile après un /reload, car PlayerJoinEvent ne se déclenche pas à nouveau.
      */
-    public static void startOnlinePlayers() {
+    public static void startOnlinePlayers() throws IOException {
         for (Player player : Bukkit.getOnlinePlayers()) {
             sendBossBar(player);
         }
@@ -101,13 +106,19 @@ public class BossBarMessage implements Listener {
         cleanupLegacyBars();
     }
 
-    public static void sendBossBar(Player player) {
+    public static void sendBossBar(Player player) throws IOException {
+        // Paramètre du joueur : la boss bar n'est affichée que si elle est activée
+        if (!playerHasBossBarEnabled(player)) {
+            return;
+        }
+
         // Idempotent : si une bar ou une tâche existe déjà pour ce joueur, on la nettoie
         stopBossBar(player);
 
         // Nettoyage d'une éventuelle bar persistante laissée par une ancienne version
         removeLegacyBar(player);
 
+        //stop si le joueur n'est pas en ligne
         if (!player.isOnline()) {
             return;
         }
@@ -149,6 +160,35 @@ public class BossBarMessage implements Listener {
 
         tasks.put(playerId, task);
     }
+
+    /**
+     * Active ou désactive la boss bar pour un joueur.
+     * La valeur est sauvegardée dans le fichier du joueur (playerFile.yml), comme
+     * pour les autres paramètres persistés.
+     */
+    public static void toggleBossBar(Player player) throws IOException {
+        File file = getDataStorage.playerFile(player);
+        FileConfiguration fileConfiguration = YamlConfiguration.loadConfiguration(file);
+        boolean isOn = playerHasBossBarEnabled(player);
+
+        if (isOn) {
+            // Passage en OFF : retire immédiatement la bar visible
+            stopBossBar(player);
+            fileConfiguration.set("bossBar", null);
+        } else {
+            // Passage en ON : la bar est activée dès le prochain jour
+            fileConfiguration.set("bossBar", true);
+        }
+        fileConfiguration.save(file);
+    }
+
+    /**
+     * Vérifie si la boss bar est activée pour un joueur
+     */
+    public static boolean playerHasBossBarEnabled(Player player) throws IOException {
+        return getDataStorage.playerFileConfiguration(player).getBoolean("bossBar");
+    }
+
 
     public static void stopBossBar(Player player) {
         UUID playerId = player.getUniqueId();

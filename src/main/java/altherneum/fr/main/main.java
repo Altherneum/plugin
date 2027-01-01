@@ -103,8 +103,12 @@ public class main extends JavaPlugin implements PluginMessageListener {
         lib.hook();
         scheduler.start();
         // Nettoie les anciennes boss bars persistantes puis (re)démarre celles des joueurs en ligne
-        BossBarMessage.cleanupLegacyBars();
-        BossBarMessage.startOnlinePlayers();
+        try {
+            BossBarMessage.cleanupLegacyBars();
+            BossBarMessage.startOnlinePlayers();
+        } catch (IOException e) {
+            logger.warning("Erreur lors du chargement des boss bars des joueurs en ligne : " + e.getMessage());
+        }
         /*
          * 
          */

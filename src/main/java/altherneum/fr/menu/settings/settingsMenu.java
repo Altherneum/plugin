@@ -21,6 +21,7 @@ public class settingsMenu {
         inventoryBuilder.getInventory().addItem(settingsItems.ItemStackLang(lang));
         inventoryBuilder.getInventory().addItem(settingsItems.ItemStackCompassPose(lang));
         inventoryBuilder.getInventory().addItem(settingsItems.ItemStackChat(lang));
+        inventoryBuilder.getInventory().addItem(settingsItems.ItemStackBossBar(lang));
 
         player.openInventory(inventoryBuilder.getInventory());
     }

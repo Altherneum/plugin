@@ -1774,6 +1774,35 @@ public class itemsTranslation {
         }
     }
 
+    public static List<String> BossBarLore(lang.languages lang) {
+        ArrayList<String> Lore = new ArrayList<String>();
+        switch (lang) {
+            case fr:
+                Lore.add("");
+                Lore.add("§fActivez ou désactivez la bar de boss");
+                Lore.add("");
+                return Lore;
+            case en:
+                Lore.add("");
+                Lore.add("§fEnable or disable the boss bar");
+                Lore.add("");
+                return Lore;
+            default:
+                return Lore;
+        }
+    }
+
+    public static String BossBarTitle(lang.languages lang) {
+        switch (lang) {
+            case fr:
+                return "§6§lBar de boss";
+            case en:
+                return "§6§lBoss Bar";
+            default:
+                return "";
+        }
+    }
+
     public static List<String> anarchieLifeLore(lang.languages lang, Date date) throws IOException {
         ArrayList<String> Lore = new ArrayList<String>();
         switch (lang) {
